@@ -1,3 +1,31 @@
+# E-Mart
+
+Next.js 16 App Router storefront, JavaScript (no TypeScript source), Tailwind CSS v4.
+
+## Commands
+- `npm run dev` / `npm run build` / `npm run start`
+- `npm run lint` — ESLint 10 flat config (`eslint.config.mjs`, `eslint-config-next/core-web-vitals`); target a file with `npx eslint src/path/File.jsx`
+- No test or typecheck scripts exist.
+
+## Layout
+- App code lives in `src/`; `@/*` maps to `src/*` (`jsconfig.json`).
+- Home page and storefront shell are in the `src/app/(mainLayout)/` route group: `layout.jsx` wraps pages with `Navbar` + `Footer`, `page.jsx` renders `HomeBanner`.
+- 404 exists in two places: `src/app/not-found.jsx` and `src/app/(mainLayout)/not-found.jsx`. Root `src/app/layout.js` only sets fonts/globals.
+- `src/components/HomePage/HomeSlider.jsx` is an unused duplicate of `HomeBanner.jsx`; `HomeBanner.jsx` is the one mounted.
+- `src/components/shared/Conatiner.jsx` is intentionally misspelled; it exports `Container` (`w-[90%] max-w-[1550px] mx-auto`). Import by path, not assumed name.
+
+## Conventions
+- Tailwind v4 has no `tailwind.config`; theme tokens are defined in `src/app/globals.css` (`@theme` / `@theme inline`) — e.g. `primary`, `primary-foreground`, `muted-foreground`, `secondary`, `border`, `background-color`, `anchor-color`. Use token classes, not hex values.
+- `cn()` from `src/lib/utils.js` merges classes (`clsx` + `tailwind-merge`).
+- Components using hooks/Swiper need `"use client"`; default-export components, double quotes, semicolons.
+- Swiper 14: `Swiper`/`SwiperSlide` from `swiper/react`, modules from `swiper/modules`, CSS from `swiper/css*`. Component-specific Swiper overrides use `<style jsx global>` in the component.
+- Images use local `public/assets/*` files (currently `banner1.jpg`, `banner2.jpg`), imported relatively (`../../../public/assets/...`) and rendered with `next/image`. No remote image domains are configured in `next.config.mjs`.
+- Styling for banners should match the provided reference layout only; do not invent copy or extra overlay text unless asked.
+
+## Config notes
+- `next.config.mjs` enables `cacheComponents`, `partialPrefetching`, `reactCompiler`, Turbopack CSS loader, and `experimental.agentFeedback`.
+- `next dev` owns/rewrites the generated blocks below in this file; keep them and commit `AGENTS.md` with work so the tree stays clean.
+
 <!-- BEGIN:nextjs-agent-rules -->
 
 ## This is NOT the Next.js you know
